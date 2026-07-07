@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Management</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Customer Management System</h1>
+        <nav>
+            <ul>
+                <li><a href="homepage.html">Home</a></li>
+                <li><a href="add-customer.html">Add Customer</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Customer Details</h2>
+        <table id="customerTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>Feedback</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Customer rows will be dynamically added here -->
+            </tbody>
+        </table>
+    </main>
+
+    <script>
+        function populateCustomerTable() {
+            const tableBody = document.getElementById("customerTable").querySelector("tbody");
+            tableBody.innerHTML = "";
+
+            const customers = JSON.parse(localStorage.getItem("customers")) || [];
+
+            if (customers.length === 0) {
+                const noDataRow = document.createElement("tr");
+                const noDataCell = document.createElement("td");
+                noDataCell.colSpan = 6;
+                noDataCell.textContent = "No customer details available.";
+                noDataCell.style.textAlign = "center";
+                noDataRow.appendChild(noDataCell);
+                tableBody.appendChild(noDataRow);
+                return;
+            }
+
+            customers.forEach((customer, index) => {
+                const row = document.createElement("tr");
+
+                const idCell = document.createElement("td");
+                idCell.textContent = customer.id;
+
+                const nameCell = document.createElement("td");
+                nameCell.textContent = customer.name;
+
+                const phoneCell = document.createElement("td");
+                phoneCell.textContent = customer.phone;
+
+                const emailCell = document.createElement("td");
+                emailCell.textContent = customer.email;
+
+                const feedbackCell = document.createElement("td");
+                feedbackCell.textContent = customer.feedback;
+
+                const actionsCell = document.createElement("td");
+
+                const deleteButton = document.createElement("button");
+                deleteButton.textContent = "Delete";
+                deleteButton.style.marginRight = "5px";
+                deleteButton.onclick = () => deleteCustomer(index);
+
+                const updateButton = document.createElement("button");
+                updateButton.textContent = "Update";
+                updateButton.onclick = () => updateCustomer(index);
+
+                actionsCell.appendChild(deleteButton);
+                actionsCell.appendChild(updateButton);
+
+                row.appendChild(idCell);
+                row.appendChild(nameCell);
+                row.appendChild(phoneCell);
+                row.appendChild(emailCell);
+                row.appendChild(feedbackCell);
+                row.appendChild(actionsCell);
+
+                tableBody.appendChild(row);
+            });
+        }
+
+        function deleteCustomer(index) {
+            const customers = JSON.parse(localStorage.getItem("customers")) || [];
+            customers.splice(index, 1);
+            localStorage.setItem("customers", JSON.stringify(customers));
+            populateCustomerTable();
+            alert("Customer deleted successfully!");
+        }
+
+        function updateCustomer(index) {
+            const customers = JSON.parse(localStorage.getItem("customers")) || [];
+            const customer = customers[index];
+
+            const newName = prompt("Enter new name:", customer.name);
+            const newPhone = prompt("Enter new phone number:", customer.phone);
+            const newEmail = prompt("Enter new email:", customer.email);
+            const newFeedback = prompt("Enter new feedback:", customer.feedback);
+
+            if (newName && newPhone && newEmail && newFeedback) {
+                customers[index] = {
+                    ...customer,
+                    name: newName,
+                    phone: newPhone,
+                    email: newEmail,
+                    feedback: newFeedback
+                };
+                localStorage.setItem("customers", JSON.stringify(customers));
+                populateCustomerTable();
+                alert("Customer updated successfully!");
+            } else {
+                alert("Update canceled or invalid input.");
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", populateCustomerTable);
+    </script>
+</body>
+</html>

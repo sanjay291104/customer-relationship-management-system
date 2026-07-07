@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Customer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Customer Management System</h1>
+        <nav>
+            <ul>
+                <li><a href="homepage.html">Home</a></li>
+                <li><a href="add-customer.html">Add Customer</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Add Customer</h2>
+        <form id="customerForm">
+            <div class="form-group">
+                <label for="id">Customer ID:</label>
+                <input type="text" id="id" placeholder="Enter customer ID" required>
+            </div>
+            <div class="form-group">
+                <label for="name">Name:</label>
+                <input type="text" id="name" placeholder="Enter customer name" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone Number:</label>
+                <input type="tel" id="phone" placeholder="Enter phone number" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" placeholder="Enter email address" required>
+            </div>
+            <div class="form-group">
+                <label for="feedback">Feedback:</label>
+                <textarea id="feedback" placeholder="Enter feedback" required></textarea>
+            </div>
+            <button type="button" onclick="addCustomer()">Add Customer</button>
+        </form>
+    </main>
+
+    <script>
+        function addCustomer() {
+            const id = document.getElementById("id").value;
+            const name = document.getElementById("name").value;
+            const phone = document.getElementById("phone").value;
+            const email = document.getElementById("email").value;
+            const feedback = document.getElementById("feedback").value;
+
+            if (!id || !name || !phone || !email || !feedback) {
+                alert("Please fill in all fields.");
+                return;
+            }
+
+            const customer = { id, name, phone, email, feedback };
+            const customers = JSON.parse(localStorage.getItem("customers")) || [];
+            customers.push(customer);
+            localStorage.setItem("customers", JSON.stringify(customers));
+            document.getElementById("customerForm").reset();
+            alert("Customer added successfully!");
+        }
+    </script>
+</body>
+</html>
